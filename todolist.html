@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    </style>
+</head>
+
+<body>
+    <input type="text" id="itemInput" value="">
+    <button onclick="addItem()">Add</button>
+    <ol id="myList"> </ol>
+
+    <script>
+
+        function addItem() {
+            let text = document.getElementById("itemInput").value;
+            let li = document.createElement("li");
+            li.innerHTML = text + "<button type='button' onclick='doneItem(this)' id='done'> done </button><button type='button' id='remove' onclick='removeItem(this)'>remove</button>";
+            document.querySelector("#myList").append(li);
+            document.getElementById("itemInput").value = "";    
+        }
+
+        function doneItem(btn) {
+            let parentList = btn.parentElement;
+            parentList.style.color = 'green';
+        }
+
+        function removeItem(btn) {
+            let parentDelete = btn.parentElement;
+            parentDelete.remove();
+        }
+    </script>
+
+</body>
+
+</html>
